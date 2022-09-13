@@ -15,5 +15,3 @@
 * [[Disjunctions and preferences|Disjunctions and preferences]]
 
 * [[Representing Timelines|Representing Timelines]]
-
-* [[From PDDL to timelines|From PDDL to timelines]]
