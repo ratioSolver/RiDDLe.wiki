@@ -25,5 +25,3 @@ The basic core of the architecture provides an object-oriented virtual environme
 * [[Disjunctions and preferences|Disjunctions and preferences]]
 
 * [[Representing Timelines|Representing Timelines]]
-
-* [[From PDDL to timelines|From PDDL to timelines]]
