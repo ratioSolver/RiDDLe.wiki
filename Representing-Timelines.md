@@ -108,25 +108,19 @@ use.start >= 10;
 
 ### Consumable resources
 
-Consumable resources are another predefined type offered by the solver. The semantic of a consumable resource is that, despite productions and consumptions, its level must be within a max and a min value. Associated to consumable resources, two predefined predicates called `Produce` and `Consume` each one with its `amount` argument are intended for representing resource productions and resource consumptions. Similarly to the previous timelines, both the predicates inherit from the `Interval`, therefore there is no need to define `start`, `end` and `duration` arguments nor to introduce temporal consistency constraints. Consumable resources have two fields called `min` and `max`, representing the minimum and maximum availability of the resource. Additionally, consumable resources have two fields called `initial_amount` and `final_amount`, representing the initial and final amount of the resource. Finally, consumable resources have a single constructor which takes four parameters representing the minimum and maximum availability of the resource and the initial and final amount of the resource.
+Consumable resources are another predefined type offered by the solver. The semantic of a consumable resource is that, despite productions and consumptions, its level must be within a max and a min value. Associated to consumable resources, two predefined predicates called `Produce` and `Consume` each one with its `amount` argument are intended for representing resource productions and resource consumptions. Similarly to the previous timelines, both the predicates inherit from the `Interval`, therefore there is no need to define `start`, `end` and `duration` arguments nor to introduce temporal consistency constraints. Consumable resources have two fields called `capacity`, representing the maximum availability of the resource, and `initial_amount`, representing the initial amount of the resource. Finally, consumable resources have a single constructor which takes two parameters representing the initial amount and the capacity of the resource.
 
 The API for a consumable resource is the following:
 
 ```
 class ConsumableResource {
 
-  real min;
-  real max;
   real initial_amount;
-  real final_amount;
+  real capacity;
 
-  ReusableResource(real min, real max,
-                     real initial_amount, 
-                     real final_amount) : min(min),
-                       max(max),
-                       initial_amount(initial_amount),
-                       final_amount(final_amount) {
-    min <= max;
+  ReusableResource(real initial_amount,
+                   real capacity) : initial_amount(initial_amount),
+                                    capacity(capacity) {
   }
 
   predicate Produce(real amount) : Interval {
@@ -150,39 +144,4 @@ fact p = new cr.Produce(amount:3, duration:5);
 p.start >= 10;
 fact c = new cr.Consume(amount:1, duration:5);
 c.start >= 10;
-```
-
-### Batteries
-
-Batteries are similar to consumable resources having the minimum availability of the resource constrained to be greater or equal than 0. The behavior, however, is slightly different. Specifically, batteries allow overproductions. In other words it is allowed to exceed the upper limit, however, the surplus is lost. In addition, productions are called charges.
-
-The API for a battery is, therefore, is the following:
-
-```
-class Battery {
-
-  real min;
-  real max;
-  real initial_amount;
-  real final_amount;
-
-  ReusableResource(real min, real max,
-                     real initial_amount,
-                     real final_amount)
-                     : min(min),
-                       max(max),
-                       initial_amount(initial_amount),
-                       final_amount(final_amount) {
-    min >= 0;
-    min <= max;
-  }
-
-  predicate Charge(real amount) : Interval {
-    amount >= 0;
-  }
-
-  predicate Consume(real amount) : Interval {
-    amount >= 0;
-  }
-}
 ```
