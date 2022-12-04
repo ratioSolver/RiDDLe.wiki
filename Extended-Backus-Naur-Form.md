@@ -34,7 +34,7 @@
 
 <assignment_stmnt> ::= (<q_id> '.')? <ID> '=' <expr> ';'
 
-<local_var_stmnt> ::= <type> <variable_dec> (',' <variable_dec>)* ';'
+<local_var_stmnt> ::= <type> <variable_declaration> (',' <variable_declaration>)* ';'
 
 <expression_stmnt> ::= <expr> ';'
 
@@ -50,7 +50,7 @@
 
 <assignment> ::= <ID> ':' <expr>
 
-<expr> ::= <lit> | '(' <expr> ')' | <expr> ('*' <expr>)+ | <expr> ('/' <expr>)+ | <expr> ('+' <expr>)+ | <expr> ('-' <expr>)+ | '+' <expr> | '-' <expr> | '!' <expr> | (<q_id> '.')? <ID> '(' <expr_list?> ')' | '(' <type> ')' <expr> | '[' <expr> ',' <expr> ']' | 'new' <type> '(' <expr_list>? ')' | <expr> '==' <expr> | <expr> '>=' <expr> | <expr> '<=' <expr> | <expr> '>' <expr> | <expr> '<' <expr> | <expr> '!=' <expr> | <expr> '->' <expr> | <expr> ('|' <expr>)+ | <expr> ('&' <expr>)+ | <expr> ('^' <expr>)+
+<expr> ::= <lit> | '(' <expr> ')' | <expr> ('*' <expr>)+ | <expr> ('/' <expr>)+ | <expr> ('+' <expr>)+ | <expr> ('-' <expr>)+ | '+' <expr> | '-' <expr> | '!' <expr> | (<q_id> '.')? <ID> '(' <expr_list>? ')' | '(' <type> ')' <expr> | '[' <expr> ',' <expr> ']' | 'new' <type> '(' <expr_list>? ')' | <expr> '==' <expr> | <expr> '>=' <expr> | <expr> '<=' <expr> | <expr> '>' <expr> | <expr> '<' <expr> | <expr> '!=' <expr> | <expr> '->' <expr> | <expr> ('|' <expr>)+ | <expr> ('&' <expr>)+ | <expr> ('^' <expr>)+
 
 <expr_list> ::= <expr> (',' <expr>)*
 
