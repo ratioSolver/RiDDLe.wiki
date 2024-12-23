@@ -11,7 +11,7 @@
 
 <enum_consts> ::= '{' StringLit (',' StringLit)∗ '}' | <type>
 
-<class_declaration> ::= 'class' <ID> (':'<type_list>)? '{' <member>∗ '}'
+<class_declaration> ::= 'class' <ID> (':'<type_list>)? '{' <member>∗ '}' ';'
 
 <member> ::= <field_declaration> | <method_declaration> | <constructor_declaration> | <predicate_declaration> | <type_declaration>
 
